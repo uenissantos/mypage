@@ -1,34 +1,27 @@
-# Portal do desenvolvedor — Uenis Programador
+# Portal Uenis Programador
 
-Este repositório reúne o portal de aplicativos, as políticas de privacidade individuais e o arquivo `app-ads.txt`.
+Portal central dos aplicativos, políticas de privacidade, suporte e arquivo `app-ads.txt`.
 
-## Publicação recomendada para o AdMob
+## Adicionar uma nova política (somente enviar um HTML)
 
-Para que o arquivo fique na raiz do domínio, crie um repositório GitHub Pages do tipo **`SEU-USUARIO.github.io`** e publique o conteúdo desta pasta na raiz desse repositório (não dentro de uma subpasta).
+1. Abra a pasta `politicas/` no GitHub.
+2. Clique em **Add file → Upload files**.
+3. Envie o arquivo `.html` completo da política e faça o commit.
+4. O GitHub Actions vai ler o texto da tag `<title>` e atualizar `apps.json` automaticamente.
+5. Aguarde o GitHub Pages publicar a alteração. O novo aplicativo aparecerá na página inicial.
 
-Depois de ativar GitHub Pages, confirme:
-- `https://SEU-USUARIO.github.io/`
-- `https://SEU-USUARIO.github.io/app-ads.txt`
-- `https://SEU-USUARIO.github.io/calculadora-de-rotas/`
+Não crie pasta para cada política e não edite `apps.json` manualmente. Use um nome de arquivo único, por exemplo `meu-aplicativo.html`.
 
-Cadastre `https://SEU-USUARIO.github.io/` como site do desenvolvedor na ficha do app na Google Play, e use a URL da política individual no campo de política de privacidade.
+### Como o nome aparece no portal
 
-## Arquivo app-ads.txt
+O nome é extraído do `<title>`. Exemplo: `<title>Política de Privacidade — Meu Aplicativo</title>`. O prefixo “Política de Privacidade” é removido do nome exibido.
 
-O arquivo atual contém a linha de vendedor fornecida na configuração do AdMob:
-`google.com, pub-1005929281486446, DIRECT, f08c47fec0942fa0`
+### Endereços
 
-Se outros aplicativos usarem a mesma conta AdMob, a linha pode ser compartilhada. Se usar outra conta/publicador ou outra rede de anúncios, adicione as linhas autorizadas correspondentes.
+- Página inicial: `/`
+- Catálogo: `/apps.json`
+- Gemas Mágicas: `/politicas/gemas-magicas.html`
+- Calculadora de Rotas: `/calculadora-de-rotas/`
+- Publicidade: `/app-ads.txt`
 
-## Adicionar um aplicativo
-
-1. Copie `_modelo/politica.html` para uma nova pasta, por exemplo `meu-app/index.html`.
-2. Substitua todos os campos de exemplo pelos dados reais do aplicativo e revise os dados coletados, permissões e SDKs utilizados.
-3. Inclua o aplicativo em `apps.json`, usando o nome, descrição e nome da pasta.
-4. Publique as alterações.
-
-A pasta `_modelo` é apenas um modelo e não deve ser usada como política publicada.
-
-## Atenção
-
-A política da Calculadora de Rotas foi preservada do projeto enviado. Antes de publicar políticas de novos aplicativos, personalize cada uma conforme o comportamento real do respectivo app. Não declare que um aplicativo não coleta dados sem verificar seus SDKs, anúncios, permissões e funcionamento.
+O arquivo `app-ads.txt` permanece na raiz do domínio, como já estava.

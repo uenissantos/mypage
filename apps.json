@@ -3,5 +3,11 @@
     "nome": "Calculadora de Rotas",
     "descricao": "Calcula na hora o valor por km, por hora e o lucro das corridas e entregas.",
     "pasta": "calculadora-de-rotas"
+  },
+  {
+    "nome": "Gemas Mágicas",
+    "descricao": "Política de privacidade do jogo Gemas Mágicas.",
+    "pasta": "politicas/gemas-magicas.html",
+    "arquivo_html": true
   }
 ]
