@@ -3,39 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Políticas de Privacidade — Uenis Programador</title>
-<meta name="description" content="Políticas de privacidade dos aplicativos de Uenis Programador.">
+<meta name="description" content="Portal oficial de aplicativos, políticas de privacidade e informações de publicidade de Uenis Programador.">
+<title>Uenis Programador — Aplicativos e Privacidade</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <h1>Políticas de Privacidade</h1>
-  <p class="mut">Aplicativos de Uenis Programador. Escolha o aplicativo para ver a política dele.</p>
-  <div id="lista"><p class="mut">Carregando…</p></div>
-  <footer>Contato: <a href="mailto:uenisprogramador@gmail.com">uenisprogramador@gmail.com</a></footer>
+  <header class="hero">
+    <p class="eyebrow">PORTAL DO DESENVOLVEDOR</p>
+    <h1>Uenis Programador</h1>
+    <p class="mut">Aplicativos, informações de privacidade, suporte e transparência sobre publicidade.</p>
+  </header>
+
+  <section aria-labelledby="apps-title">
+    <h2 id="apps-title">Aplicativos e políticas de privacidade</h2>
+    <p class="mut">Selecione um aplicativo para consultar sua política de privacidade.</p>
+    <div id="lista"><p class="mut">Carregando aplicativos…</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Publicidade e app-ads.txt</h2>
+    <p>Este portal publica a relação de vendedores autorizados para os anúncios exibidos nos aplicativos.</p>
+    <p><a href="app-ads.txt">Consultar arquivo app-ads.txt</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Contato e suporte</h2>
+    <p>Uenis Programador</p>
+    <p><a href="mailto:uenisprogramador@gmail.com">uenisprogramador@gmail.com</a></p>
+  </section>
+
+  <footer>© <span id="ano"></span> Uenis Programador. Informações e políticas dos aplicativos.</footer>
 </main>
 <script>
-// Para adicionar um app: crie a pasta dele e inclua uma linha em apps.json (veja COMO_ADICIONAR.md).
-fetch("apps.json").then(r => r.json()).then(apps => {
+document.getElementById("ano").textContent = new Date().getFullYear();
+fetch("apps.json").then(r => {
+  if (!r.ok) throw new Error("Não foi possível carregar a lista");
+  return r.json();
+}).then(apps => {
   const box = document.getElementById("lista");
-  box.innerHTML = "";
+  box.replaceChildren();
   apps.forEach(a => {
-    const d = document.createElement("div");
-    d.className = "card";
-    const l = document.createElement("a");
-    l.className = "t";
-    l.href = a.pasta + "/";
-    l.textContent = a.nome;
-    const p = document.createElement("p");
-    p.className = "mut";
-    p.style.margin = "4px 0 0";
-    p.textContent = a.descricao || "";
-    d.appendChild(l);
-    d.appendChild(p);
-    box.appendChild(d);
+    const card = document.createElement("article");
+    card.className = "card";
+    const link = document.createElement("a");
+    link.className = "t";
+    link.href = a.pasta + "/";
+    link.textContent = a.nome;
+    const desc = document.createElement("p");
+    desc.className = "mut";
+    desc.textContent = a.descricao || "Consultar política de privacidade.";
+    card.append(link, desc);
+    box.append(card);
   });
 }).catch(() => {
-  document.getElementById("lista").innerHTML = '<p><a href="calculadora-de-rotas/">Calculadora de Rotas</a></p>';
+  document.getElementById("lista").innerHTML =
+    '<p>Não foi possível carregar a lista. <a href="calculadora-de-rotas/">Consultar política da Calculadora de Rotas</a>.</p>';
 });
 </script>
 </body>

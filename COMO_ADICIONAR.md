@@ -1,16 +1,22 @@
 # Como adicionar a política de outro app
 
 1. Crie uma pasta com o nome do app em letras minúsculas e sem espaço, por exemplo `meu-outro-app`.
-2. Copie `_modelo/politica.html` para dentro dela com o nome `index.html` e troque os textos em MAIÚSCULAS.
-3. Inclua o app em `apps.json`, separando por vírgula:
+2. Copie `_modelo/politica.html` para dentro dela com o nome `index.html`.
+3. Troque todos os textos de exemplo pelos dados reais do app: nome, identificador, funcionamento, dados coletados, permissões, anúncios e serviços de terceiros.
+4. Inclua o app em `apps.json`, separando por vírgula:
+```json
+{
+  "nome": "Meu Outro App",
+  "descricao": "Uma frase sobre o app.",
+  "pasta": "meu-outro-app"
+}
 ```
-  {
-    "nome": "Meu Outro App",
-    "descricao": "Uma frase sobre o app.",
-    "pasta": "meu-outro-app"
-  }
-```
-4. Faça o commit. Em 1 a 2 minutos o endereço fica:
-`https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/meu-outro-app/`
+5. Faça o commit e aguarde a publicação do GitHub Pages.
 
-Use esse endereço na Play Console (Conteúdo do app > Política de privacidade). A pasta `_modelo` não é publicada.
+Endereço da política:
+`https://SEU-USUARIO.github.io/meu-outro-app/`
+
+O arquivo de anúncios fica sempre no mesmo endereço:
+`https://SEU-USUARIO.github.io/app-ads.txt`
+
+A pasta `_modelo` é apenas um modelo e não deve ser usada como política publicada.
