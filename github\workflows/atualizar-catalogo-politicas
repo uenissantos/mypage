@@ -1,0 +1,80 @@
+name: Atualizar catálogo de políticas
+
+on:
+  push:
+    paths:
+      - 'politicas/*.html'
+      - '.github/workflows/atualizar-catalogo-politicas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-catalogo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Gerar apps.json a partir dos HTML
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          # Preserva a política existente, que usa uma pasta própria.
+          apps = [{
+              "nome": "Calculadora de Rotas",
+              "descricao": "Calcula na hora o valor por km, por hora e o lucro das corridas e entregas.",
+              "pasta": "calculadora-de-rotas"
+          }]
+
+          class TitleParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_title = False
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "title":
+                      self.in_title = True
+              def handle_endtag(self, tag):
+                  if tag.lower() == "title":
+                      self.in_title = False
+              def handle_data(self, data):
+                  if self.in_title and data.strip():
+                      self.parts.append(data.strip())
+
+          for html in sorted(Path("politicas").glob("*.html")):
+              parser = TitleParser()
+              parser.feed(html.read_text(encoding="utf-8"))
+              title = " ".join(parser.parts).strip()
+              for prefix in ("Política de Privacidade — ", "Política de Privacidade – ", "Política de Privacidade - "):
+                  if title.startswith(prefix):
+                      title = title[len(prefix):].strip()
+                      break
+              if not title:
+                  title = html.stem.replace("-", " ").replace("_", " ").title()
+              apps.append({
+                  "nome": title,
+                  "descricao": "Política de privacidade do aplicativo " + title + ".",
+                  "pasta": html.as_posix(),
+                  "arquivo_html": True
+              })
+
+          Path("apps.json").write_text(
+              json.dumps(apps, ensure_ascii=False, indent=2) + "\\n",
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Salvar catálogo atualizado
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Atualiza catálogo de políticas'
+            git push
+          fi
